@@ -1,19 +1,19 @@
 :root {
-  --color-primary: #246bff;
-  --color-primary-dark: #174bd6;
-  --color-secondary: #6538e8;
-  --color-text: #172033;
-  --color-muted: #647084;
-  --color-white: #ffffff;
-  --color-background: #f7f9fc;
-  --color-dark: #111827;
-  --color-border: #e5e9f0;
-  --gradient-hero: linear-gradient(115deg, #078bd8 0%, #1762f5 55%, #4a25d8 100%);
-  --font-main: Arial, Helvetica, sans-serif;
-  --container-width: 1250px;
-  --radius-small: 10px;
-  --radius-medium: 18px;
-  --radius-large: 28px;
-  --shadow-card: 0 12px 35px rgba(20, 35, 70, .08);
-  --transition: .25s ease;
+    --color-primary: #246bff;
+    --color-primary-dark: #174bd6;
+    --color-secondary: #6538e8;
+    --color-text: #172033;
+    --color-muted: #647084;
+    --color-white: #ffffff;
+    --color-background: #f7f9fc;
+    --color-dark: #111827;
+    --color-border: #e5e9f0;
+    --gradient-hero: linear-gradient(115deg, #078bd8 0%, #1762f5 55%, #4a25d8 100%);
+    --font-main: Arial, Helvetica, sans-serif;
+    --container-width: 1250px;
+    --radius-small: 10px;
+    --radius-medium: 18px;
+    --radius-large: 28px;
+    --shadow-card: 0 12px 35px rgba(20, 35, 70, .08);
+    --transition: .25s ease;
 }

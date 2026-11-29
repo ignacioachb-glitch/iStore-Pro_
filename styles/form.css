@@ -1,58 +1,58 @@
 .form-page {
-  display: flex;
-  justify-content: center;
-  padding: 65px 20px;
-  background: var(--color-background);
+    display: flex;
+    justify-content: center;
+    padding: 65px 20px;
+    background: var(--color-background);
 }
 .form {
-  width: min(100%, 460px);
-  padding: 38px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-medium);
-  background: var(--color-white);
-  box-shadow: var(--shadow-card);
+    width: min(100%, 460px);
+    padding: 38px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
 }
 .form__title {
-  margin: 8px 0;
-  font-size: 30px;
+    margin: 8px 0;
+    font-size: 30px;
 }
 .form__description {
-  margin-bottom: 28px;
-  color: var(--color-muted);
-  font-size: 14px;
+    margin-bottom: 28px;
+    color: var(--color-muted);
+    font-size: 14px;
 }
 .form__body {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 .form__label {
-  margin-top: 8px;
-  font-size: 13px;
-  font-weight: 700;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
 }
 .form__input {
-  width: 100%;
-  padding: 13px 14px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-small);
-  outline: none;
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    outline: none;
 }
 .form__input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(36,107,255,.1);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(36,107,255,.1);
 }
 .form__body .button {
-  margin-top: 15px;
+    margin-top: 15px;
 }
 .form__switch {
-  margin-top: 24px;
-  color: var(--color-muted);
-  font-size: 13px;
-  text-align: center;
+    margin-top: 24px;
+    color: var(--color-muted);
+    font-size: 13px;
+    text-align: center;
 }
 .form__switch-link {
-  color: var(--color-primary);
-  font-weight: 700;
-  text-decoration: none;
+    color: var(--color-primary);
+    font-weight: 700;
+    text-decoration: none;
 }

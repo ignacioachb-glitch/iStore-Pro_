@@ -1,4 +1,3 @@
-/* Estilos adicionales exclusivos de la página de registro. */
 .form__input:invalid:not(:placeholder-shown) {
-  border-color: #d97777;
+    border-color: #d97777;
 }

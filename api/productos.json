@@ -1,0 +1,32 @@
+[
+ {
+   "id": 1,
+   "name": "MacBook",
+   "category": "Mac",
+   "tag": "Potencia",
+   "description": "Rendimiento para crear, estudiar y trabajar.",
+   "image": "img/960x0.jpg",
+   "page": "mac.html",
+   "officialUrl": "https://www.apple.com/la/buy/bo/"
+ },
+ {
+   "id": 2,
+   "name": "iPad",
+   "category": "iPad",
+   "tag": "Versatilidad",
+   "description": "Ideas y creatividad en tus manos.",
+   "image": "img/photo-1546995022-165958ae17c7.avif",
+   "page": "ipad.html",
+   "officialUrl": "https://www.apple.com/la/buy/bo/"
+ },
+ {
+   "id": 3,
+   "name": "iPhone",
+   "category": "iPhone",
+   "tag": "Innovación",
+   "description": "Una experiencia extraordinaria cada día.",
+   "image": "img/photo-1665406514892-16dccc45aaf8.avif",
+   "page": "iphone.html",
+   "officialUrl": "https://www.apple.com/la/buy/bo/"
+ }
+]
