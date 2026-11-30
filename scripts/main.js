@@ -119,10 +119,4 @@ function mostrarProductos(productos) {
 cargarProductos();
 
 
-// 4. Formularios de demostración: todavía no están conectados a un backend.
-document.querySelectorAll(".form__body").forEach(form => {
- form.addEventListener("submit", event => {
-   event.preventDefault();
-   alert("Formulario de demostración. Todavía falta conectarlo al backend.");
- });
-});
+

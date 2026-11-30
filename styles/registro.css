@@ -1,3 +1,0 @@
-.form__input:invalid:not(:placeholder-shown) {
-    border-color: #d97777;
-}
