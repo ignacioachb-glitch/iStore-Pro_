@@ -1,70 +1,112 @@
-// iStore Pro - JavaScript principal
+// iStore Pro - consumo de la API REST
 
 
-// 1. Menú adaptable para celulares.
+// 1. Menú adaptable.
 const menuButton = document.querySelector(".header__menu-toggle");
 const navigation = document.querySelector(".header__nav");
 
 
 if (menuButton && navigation) {
  menuButton.addEventListener("click", () => {
-   const isOpen = navigation.classList.toggle("header__nav--open");
-   menuButton.setAttribute("aria-expanded", String(isOpen));
+   const abierto = navigation.classList.toggle("header__nav--open");
+   menuButton.setAttribute("aria-expanded", String(abierto));
  });
 }
 
 
-// 2. Carga del catálogo desde nuestro archivo JSON.
-const API_PRODUCTOS = "api/productos.json";
+// 2. Elementos del catálogo.
 const productsContainer = document.getElementById("products-container");
 const catalogStatus = document.getElementById("catalog-status");
+const searchInput = document.getElementById("catalog-search");
+const categoryFilter = document.getElementById("category-filter");
 
 
+// El servidor Node expone la API en esta misma dirección.
+const API_URL = "/api/productos";
+
+
+function obtenerCategoria() {
+ // En la página de inicio se puede elegir una categoría.
+ if (categoryFilter) return categoryFilter.value;
+
+
+ // En las páginas internas la categoría viene del HTML.
+ return productsContainer?.dataset.category || "Todos";
+}
+
+
+// 3. Consulta la API y solicita los productos.
 async function cargarProductos() {
- // Si la página no tiene catálogo (por ejemplo login), no hace falta cargarlo.
  if (!productsContainer) return;
 
 
+ const categoria = obtenerCategoria();
+ const busqueda = searchInput ? searchInput.value.trim() : "";
+
+
+ const parametros = new URLSearchParams();
+ if (categoria && categoria !== "Todos") {
+   parametros.set("categoria", categoria);
+ }
+ if (busqueda) {
+   parametros.set("q", busqueda);
+ }
+
+
+ const endpoint = parametros.toString()
+   ? `${API_URL}?${parametros.toString()}`
+   : API_URL;
+
+
+ if (catalogStatus) catalogStatus.textContent = "Consultando la API...";
+
+
  try {
-   const respuesta = await fetch(API_PRODUCTOS);
+   const respuesta = await fetch(endpoint);
 
 
    if (!respuesta.ok) {
-     throw new Error("No se pudo cargar el archivo de productos.");
+     throw new Error(`Error HTTP ${respuesta.status}`);
    }
 
 
    const productos = await respuesta.json();
 
 
-   // La página principal muestra todos; cada categoría muestra solo los suyos.
-   const categoria = productsContainer.dataset.category || "Todos";
-   const productosFiltrados = categoria === "Todos"
-     ? productos
-     : productos.filter(producto => producto.category === categoria);
+   if (!Array.isArray(productos)) {
+     throw new Error("La API no devolvió una lista de productos.");
+   }
 
 
-   mostrarProductos(productosFiltrados);
+   mostrarProductos(productos);
 
 
    if (catalogStatus) {
-     catalogStatus.textContent = productosFiltrados.length
-       ? `${productosFiltrados.length} producto(s) cargado(s).`
-       : "No hay productos registrados para esta categoría.";
+     catalogStatus.textContent = productos.length
+       ? `${productos.length} producto(s) encontrado(s) mediante la API.`
+       : "No se encontraron productos con esos criterios.";
    }
  } catch (error) {
-   console.error("Error al consumir el catálogo:", error);
+   console.error("Error al consumir la API:", error);
    if (catalogStatus) {
      catalogStatus.textContent =
-       "No se pudo cargar el catálogo. Ejecuta el proyecto con Live Server.";
+       "No se pudo conectar con la API. Comprueba que el servidor esté iniciado.";
    }
+   productsContainer.innerHTML = "";
  }
 }
 
 
-// 3. Crea las tarjetas usando los datos que llegaron desde el JSON.
+// 4. Construye las tarjetas con la información recibida.
 function mostrarProductos(productos) {
  productsContainer.innerHTML = "";
+
+
+ if (productos.length === 0) {
+   productsContainer.innerHTML =
+     '<p class="catalog__empty">No hay productos para mostrar.</p>';
+   return;
+ }
 
 
  productos.forEach(producto => {
@@ -81,6 +123,10 @@ function mostrarProductos(productos) {
    imagen.src = producto.image;
    imagen.alt = producto.name;
    imagen.loading = "lazy";
+   imagen.onerror = () => {
+     imagen.alt = `Imagen no disponible para ${producto.name}`;
+     imagen.style.display = "none";
+   };
    imagenContenedor.appendChild(imagen);
 
 
@@ -103,20 +149,42 @@ function mostrarProductos(productos) {
    descripcion.textContent = producto.description;
 
 
-   const enlace = document.createElement("a");
-   enlace.className = "text-link";
-   enlace.href = producto.page;
-   enlace.textContent = "Explorar →";
+   const acciones = document.createElement("div");
+   acciones.className = "product-card__actions";
 
 
-   contenido.append(etiqueta, titulo, descripcion, enlace);
+   const enlaceCategoria = document.createElement("a");
+   enlaceCategoria.className = "text-link";
+   enlaceCategoria.href = producto.page;
+   enlaceCategoria.textContent = "Ver categoría →";
+
+
+   const enlaceApple = document.createElement("a");
+   enlaceApple.className = "button button--primary";
+   enlaceApple.href = producto.officialUrl;
+   enlaceApple.target = "_blank";
+   enlaceApple.rel = "noopener noreferrer";
+   enlaceApple.textContent = "Ver en Apple ↗";
+
+
+   acciones.append(enlaceCategoria, enlaceApple);
+   contenido.append(etiqueta, titulo, descripcion, acciones);
    tarjeta.append(imagenContenedor, contenido);
    productsContainer.appendChild(tarjeta);
  });
 }
 
 
+// 5. Buscar y filtrar vuelve a consultar la API.
+if (searchInput) {
+ searchInput.addEventListener("input", cargarProductos);
+}
+
+
+if (categoryFilter) {
+ categoryFilter.addEventListener("change", cargarProductos);
+}
+
+
+// 6. Carga inicial.
 cargarProductos();
-
-
-

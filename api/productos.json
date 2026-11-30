@@ -5,9 +5,9 @@
    "category": "Mac",
    "tag": "Potencia",
    "description": "Rendimiento para crear, estudiar y trabajar.",
-   "image": "img/960x0.jpg",
-   "page": "mac.html",
-   "officialUrl": "https://www.apple.com/la/buy/bo/"
+   "image": "/img/960x0.jpg",
+   "page": "/mac.html",
+   "officialUrl": "https://www.apple.com/la/mac/"
  },
  {
    "id": 2,
@@ -15,9 +15,9 @@
    "category": "iPad",
    "tag": "Versatilidad",
    "description": "Ideas y creatividad en tus manos.",
-   "image": "img/photo-1546995022-165958ae17c7.avif",
-   "page": "ipad.html",
-   "officialUrl": "https://www.apple.com/la/buy/bo/"
+   "image": "/img/photo-1546995022-165958ae17c7.avif",
+   "page": "/ipad.html",
+   "officialUrl": "https://www.apple.com/la/ipad/"
  },
  {
    "id": 3,
@@ -25,8 +25,8 @@
    "category": "iPhone",
    "tag": "Innovación",
    "description": "Una experiencia extraordinaria cada día.",
-   "image": "img/photo-1665406514892-16dccc45aaf8.avif",
-   "page": "iphone.html",
-   "officialUrl": "https://www.apple.com/la/buy/bo/"
+   "image": "/img/photo-1665406514892-16dccc45aaf8.avif",
+   "page": "/iphone.html",
+   "officialUrl": "https://www.apple.com/la/iphone/"
  }
 ]

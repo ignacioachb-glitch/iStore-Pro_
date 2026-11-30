@@ -1,152 +1,165 @@
 <!DOCTYPE html>
 <html lang="es">
- <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <meta name="description" content="Descubre productos Apple en iStore Pro.">
-   <title>
-     iStore Pro | Inicio
-   </title>
-   <link rel="stylesheet" href="styles/index.css">
- </head>
- <body>
-   <header class="header">
-     <a class="header__logo" href="index.html"><span class="header__logo-icon">▣</span> iStore Pro</a><button class="header__menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
-     <nav class="header__nav">
-       <a class="header__link header__link--active" href="mac.html">Mac</a><a class="header__link" href="ipad.html">iPad</a><a class="header__link" href="iphone.html">iPhone</a><a class="header__link" href="#"></a><a class="header__link" href="#"></a><a class="header__link" href="#"></a><a class="header__link" href="#"></a><a class="header__link" href="#"></a><a class="header__link" href="https://www.apple.com/la/buy/bo/" target="_blank" rel="noopener noreferrer"></a>
-     </nav>
-     <div class="header__actions">
-       <a class="header__action" href="#" aria-label="Buscar">⌕</a><a class="header__action" href="favoritos.html" aria-label="Favoritos">♡</a><a class="header__action" href="carrito.html" aria-label="Carrito">♧</a><a class="header__action" href="login.html" aria-label="Mi cuenta">♙</a>
-     </div>
-   </header>
-   <main class="main">
-     <section class="hero">
-       <div class="hero__content">
-         <span class="hero__badge">✧ Potencia sin límites</span>
-         <h1 class="hero__title">
-           Mac. Hazlo todo.<br>Como nunca.
-         </h1>
-         <p class="hero__description">
-           Rendimiento extraordinario, autonomía para todo el día y un diseño que convierte cada tarea en algo natural.
-         </p>
-         <a class="button button--light" href="mac.html">Ver la colección<span>→</span></a>
-       </div>
-       <div class="hero__image-container">
-         <img class="hero__image" src="img/dmitry-chernyshov-mP7aPSUm7aE-unsplash.jpg" alt="Computadora MacBook">
-       </div>
-     </section>
-     <section class="benefits" aria-label="Beneficios">
-       <p class="benefits__item">
-         <span class="benefits__check">✓</span> Chip Apple Silicon
-       </p>
-       <p class="benefits__item">
-         <span class="benefits__check">✓</span> Hasta 24 horas de batería
-       </p>
-       <p class="benefits__item">
-         <span class="benefits__check">✓</span> Apple Intelligence
-       </p>
-     </section>
-     <section class="featured section">
-       <div class="section__heading">
-         <p class="section__eyebrow">
-           DESCUBRE LO NUEVO
-         </p>
-         <h2 class="section__title">
-           Productos destacados
-         </h2>
-         <p class="section__description">
-           Tecnología diseñada para acompañarte en cada momento.
-         </p>
-       </div>
-       <p class="catalog__status" id="catalog-status" role="status">Cargando productos...</p>
-       <div class="product-grid" id="products-container" data-category="Todos"></div>
-     </section>
-   </main>
-   <footer class="footer">
-     <div class="footer__container">
-       <div class="footer__brand">
-         <a class="footer__logo" href="index.html"><span class="footer__logo-icon">▣</span><span class="footer__logo-text">iStore Pro</span></a>
-         <p class="footer__description">
-           Descubre la tecnología Apple y lleva tu experiencia digital al siguiente nivel.
-         </p>
-         <div class="footer__social">
-           <a class="footer__social-link" href="#">Instagram</a><a class="footer__social-link" href="#">Facebook</a><a class="footer__social-link" href="#">TikTok</a>
-         </div>
-       </div>
-       <div class="footer__column">
-         <h3 class="footer__title">
-           Productos
-         </h3>
-         <ul class="footer__list">
-           <li class="footer__list-item">
-             <a class="footer__link" href="mac.html">Mac</a>
-           </li>
-           <li class="footer__list-item">
-             <a class="footer__link" href="ipad.html">iPad</a>
-           </li>
-           <li class="footer__list-item">
-             <a class="footer__link" href="iphone.html">iPhone</a>
-           </li>
-           <li class="footer__list-item">
-             <a class="footer__link" href="#">Apple Watch</a>
-           </li>
-           <li class="footer__list-item">
-             <a class="footer__link" href="#">AirPods</a>
-           </li>
-         </ul>
-       </div>
-       <div class="footer__column">
-         <h3 class="footer__title">
-           Ayuda y soporte
-         </h3>
-         <ul class="footer__list">
-           <li class="footer__list-item">
-             <a class="footer__link" href="#">Centro de ayuda</a>
-           </li>
-           <li class="footer__list-item">
-             <a class="footer__link" href="#">Preguntas frecuentes</a>
-           </li>
-           <li class="footer__list-item">
-             <a class="footer__link" href="#">Garantías</a>
-           </li>
-           <li class="footer__list-item">
-             <a class="footer__link" href="#">Envíos y entregas</a>
-           </li>
-           <li class="footer__list-item">
-             <a class="footer__link" href="#">Devoluciones</a>
-           </li>
-         </ul>
-       </div>
-       <div class="footer__column">
-         <h3 class="footer__title">
-           iStore Pro
-         </h3>
-         <ul class="footer__list">
-           <li class="footer__list-item">
-             <a class="footer__link" href="#">Sobre nosotros</a>
-           </li>
-           <li class="footer__list-item">
-             <a class="footer__link" href="#">Contáctanos</a>
-           </li>
-           <li class="footer__list-item">
-             <a class="footer__link" href="https://www.apple.com/la/buy/bo/" target="_blank" rel="noopener noreferrer">Dónde comprar</a>
-           </li>
-           <li class="footer__list-item">
-             <a class="footer__link" href="#">Política de privacidad</a>
-           </li>
-         </ul>
-       </div>
-     </div>
-     <div class="footer__bottom">
-       <p class="footer__copyright">
-         © 2026 iStore Pro. Todos los derechos reservados.
-       </p>
-       <p class="footer__country">
-         Bolivia
-       </p>
-     </div>
-   </footer>
-   <script src="scripts/main.js">
-   </script>
- </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descubre productos Apple en iStore Pro.">
+  <title>
+    iStore Pro | Inicio
+  </title>
+  <link rel="stylesheet" href="styles/index.css">
+</head>
+<body>
+  <header class="header">
+ <a class="header__logo" href="index.html"><span class="header__logo-icon">▣</span> iStore Pro</a>
+ <button class="header__menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+ <nav class="header__nav">
+   <a class="header__link" href="mac.html">Mac</a>
+   <a class="header__link" href="ipad.html">iPad</a>
+   <a class="header__link" href="iphone.html">iPhone</a>
+ </nav>
+ <div class="header__actions">
+   <a class="header__action" href="https://www.apple.com/la/buy/bo/" target="_blank" rel="noopener noreferrer" aria-label="Dónde comprar">↗</a>
+ </div>
+</header>
+  <main class="main">
+    <section class="hero">
+      <div class="hero__content">
+        <span class="hero__badge">✧ Potencia sin límites</span>
+        <h1 class="hero__title">
+          Mac. Hazlo todo.<br>Como nunca.
+        </h1>
+        <p class="hero__description">
+          Rendimiento extraordinario, autonomía para todo el día y un diseño que convierte cada tarea en algo natural.
+        </p>
+        <a class="button button--light" href="mac.html">Ver la colección<span>→</span></a>
+      </div>
+      <div class="hero__image-container">
+        <img class="hero__image" src="img/dmitry-chernyshov-mP7aPSUm7aE-unsplash.jpg" alt="Computadora MacBook">
+      </div>
+    </section>
+    <section class="benefits" aria-label="Beneficios">
+      <p class="benefits__item">
+        <span class="benefits__check">✓</span> Chip Apple Silicon
+      </p>
+      <p class="benefits__item">
+        <span class="benefits__check">✓</span> Hasta 24 horas de batería
+      </p>
+      <p class="benefits__item">
+        <span class="benefits__check">✓</span> Apple Intelligence
+      </p>
+    </section>
+    <section class="featured section">
+      <div class="section__heading">
+        <p class="section__eyebrow">
+          DESCUBRE LO NUEVO
+        </p>
+        <h2 class="section__title">
+          Productos destacados
+        </h2>
+        <p class="section__description">
+          Tecnología diseñada para acompañarte en cada momento.
+        </p>
+      </div>
+      <div class="catalog-tools">
+       <label class="catalog-tools__label" for="catalog-search">Buscar productos</label>
+       <input class="catalog-tools__search" id="catalog-search" type="search" placeholder="Ej. MacBook, iPhone..." autocomplete="off">
+       <label class="catalog-tools__label" for="category-filter">Categoría</label>
+       <select class="catalog-tools__select" id="category-filter">
+         <option value="Todos">Todas</option>
+         <option value="Mac">Mac</option>
+         <option value="iPad">iPad</option>
+         <option value="iPhone">iPhone</option>
+       </select></div>
+      <p class="catalog__status" id="catalog-status" role="status">Conectando con la API...</p>
+      <div class="product-grid" id="products-container" data-category="Todos"></div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__brand">
+        <a class="footer__logo" href="index.html"><span class="footer__logo-icon">▣</span><span class="footer__logo-text">iStore Pro</span></a>
+        <p class="footer__description">
+          Descubre la tecnología Apple y lleva tu experiencia digital al siguiente nivel.
+        </p>
+        <div class="footer__social">
+          <a class="footer__social-link" href="#">Instagram</a><a class="footer__social-link" href="#">Facebook</a><a class="footer__social-link" href="#">TikTok</a>
+        </div>
+      </div>
+      <div class="footer__column">
+        <h3 class="footer__title">
+          Productos
+        </h3>
+        <ul class="footer__list">
+          <li class="footer__list-item">
+            <a class="footer__link" href="mac.html">Mac</a>
+          </li>
+          <li class="footer__list-item">
+            <a class="footer__link" href="ipad.html">iPad</a>
+          </li>
+          <li class="footer__list-item">
+            <a class="footer__link" href="iphone.html">iPhone</a>
+          </li>
+          <li class="footer__list-item">
+            <a class="footer__link" href="#">Apple Watch</a>
+          </li>
+          <li class="footer__list-item">
+            <a class="footer__link" href="#">AirPods</a>
+          </li>
+        </ul>
+      </div>
+      <div class="footer__column">
+        <h3 class="footer__title">
+          Ayuda y soporte
+        </h3>
+        <ul class="footer__list">
+          <li class="footer__list-item">
+            <a class="footer__link" href="#">Centro de ayuda</a>
+          </li>
+          <li class="footer__list-item">
+            <a class="footer__link" href="#">Preguntas frecuentes</a>
+          </li>
+          <li class="footer__list-item">
+            <a class="footer__link" href="#">Garantías</a>
+          </li>
+          <li class="footer__list-item">
+            <a class="footer__link" href="#">Envíos y entregas</a>
+          </li>
+          <li class="footer__list-item">
+            <a class="footer__link" href="#">Devoluciones</a>
+          </li>
+        </ul>
+      </div>
+      <div class="footer__column">
+        <h3 class="footer__title">
+          iStore Pro
+        </h3>
+        <ul class="footer__list">
+          <li class="footer__list-item">
+            <a class="footer__link" href="#">Sobre nosotros</a>
+          </li>
+          <li class="footer__list-item">
+            <a class="footer__link" href="#">Contáctanos</a>
+          </li>
+          <li class="footer__list-item">
+            <a class="footer__link" href="https://www.apple.com/la/buy/bo/" target="_blank" rel="noopener noreferrer">Dónde comprar</a>
+          </li>
+          <li class="footer__list-item">
+            <a class="footer__link" href="#">Política de privacidad</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copyright">
+        © 2026 iStore Pro. Todos los derechos reservados.
+      </p>
+      <p class="footer__country">
+        Bolivia
+      </p>
+    </div>
+  </footer>
+  <script src="scripts/main.js" defer>
+  </script>
+</body>
 </html>
